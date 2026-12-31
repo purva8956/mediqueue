@@ -5,8 +5,13 @@ import pandas as pd
 from datetime import datetime
 
 app = Flask(__name__)
+import os
 
-QR_SECRET = "hospital2026"
+app = Flask(__name__)
+
+app.secret_key = os.environ["SECRET_KEY"]
+
+QR_SECRET = os.environ["QR_SECRET"]
 
 # 1. Configuration (Wait times per department)
 DEPT_TIMES = {
